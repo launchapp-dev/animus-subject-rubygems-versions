@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-rubygems-versions"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "RubyGems versions subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-rubygems-versions"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "rubygems.version/list",
+  "rubygems.version/get",
+  "rubygems.version/schema",
+  "health/check",
+]
+subject_kinds = ["rubygems.version"]
+
+[[env]]
+key = "RUBYGEMS_GEM"
+description = "RubyGems gem name."
+required = true
+
+[[env]]
+key = "RUBYGEMS_API_URL"
+description = "Optional RubyGems API base URL. Defaults to https://rubygems.org."
+required = false
+
+[[env]]
+key = "RUBYGEMS_VERSION"
+description = "Optional local gem version filter."
+required = false
+
+[[env]]
+key = "RUBYGEMS_PLATFORM"
+description = "Optional local platform filter, for example ruby or java."
+required = false
+
+[[env]]
+key = "RUBYGEMS_PRERELEASE"
+description = "Optional local prerelease filter, true or false."
+required = false
+
+[[env]]
+key = "RUBYGEMS_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
